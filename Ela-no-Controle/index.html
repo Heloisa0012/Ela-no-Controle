@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="system">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Ela no Controle - Autonomia da Mulher: Finanças, Saúde, Rede de Apoio e Documentos Seguros">
+    <meta name="theme-color" content="#0B1B33">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Ela no Controle">
+    <meta name="mobile-web-app-capable" content="yes">
+    
+    <title>Ela no Controle</title>
+    
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Tailwind CSS via CDN (configured for PWA) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        // Accent: deep sky blue (white text on 600 = 5.9:1)
+                        primary: {
+                            50: '#F0F7FC',
+                            100: '#E0EFF9',
+                            200: '#BCDDF2',
+                            300: '#82BFE6',
+                            400: '#4AA3D9',
+                            500: '#0B84C6',
+                            600: '#0369A1',
+                            700: '#075985',
+                            800: '#0C4A6E',
+                            900: '#0B3654',
+                            950: '#082234',
+                        },
+                        // Brand ink: navy
+                        ink: {
+                            DEFAULT: '#0B1B33',
+                            soft: '#1B2B45',
+                        },
+                        // Slate; 400/500 flip per theme to stay AA (see :root vars)
+                        gray: {
+                            50: '#F8FAFC',
+                            100: '#F1F5F9',
+                            200: '#E2E8F0',
+                            300: '#CBD5E1',
+                            400: 'rgb(var(--gray-400) / <alpha-value>)',
+                            500: 'rgb(var(--gray-500) / <alpha-value>)',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1E293B',
+                            900: '#0F172A',
+                            950: '#020617',
+                        },
+                        secondary: {
+                            50: '#F0FDF4',
+                            100: '#DCFCE7',
+                            200: '#BBF7D0',
+                            300: '#86EFAC',
+                            400: '#4ADE80',
+                            500: '#22C55E',
+                            600: '#16A34A',
+                            700: '#15803D',
+                            800: '#166534',
+                            900: '#14532D',
+                        },
+                        surface: {
+                            light: '#FFFFFF',
+                            dark: '#1E1E1E',
+                        },
+                        decoy: {
+                            // Modo Manequim colors (weather app theme)
+                            bg: '#E0F2FE',
+                            card: '#FFFFFF',
+                            text: '#0369A1',
+                            accent: '#0284C7',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Source Sans 3"', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+                        display: ['Lexend', '"Source Sans 3"', 'system-ui', 'sans-serif'],
+                    },
+                    spacing: {
+                        'safe-top': 'env(safe-area-inset-top)',
+                        'safe-bottom': 'env(safe-area-inset-bottom)',
+                        'safe-left': 'env(safe-area-inset-left)',
+                        'safe-right': 'env(safe-area-inset-right)',
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.3s ease-out',
+                        'slide-up': 'slideUp 0.4s ease-out',
+                        'slide-down': 'slideDown 0.3s ease-out',
+                        'pulse-soft': 'pulseSoft 2s infinite',
+                        'shake': 'shake 0.5s ease-in-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        slideDown: {
+                            '0%': { opacity: '0', transform: 'translateY(-20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        pulseSoft: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0.7' },
+                        },
+                        shake: {
+                            '0%, 100%': { transform: 'translateX(0)' },
+                            '25%': { transform: 'translateX(-5px)' },
+                            '75%': { transform: 'translateX(5px)' },
+                        },
+                    },
+                },
+            },
+        }
+    </script>
+    
+    <!-- Google Fonts - Lexend (display) + Source Sans 3 (body) -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/icon-512.png">
+    <meta name="msapplication-TileColor" content="#0B1B33">
+    <meta name="msapplication-TileImage" content="assets/icons/icon-512.png">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/app.css">
+    
+    <!-- Inline critical CSS for instant render -->
+    <style>
+        /* Critical CSS - prevents flash of unstyled content */
+        :root { --gray-400: 100 116 139; --gray-500: 71 85 105; }   /* 4.8:1 / 7.6:1 on white */
+        .dark { --gray-400: 148 163 184; --gray-500: 148 163 184; } /* 7.9:1 on gray-950 */
+        .hidden { display: none !important; }
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+        .skip-link { position: absolute; top: -100%; left: 50%; transform: translateX(-50%); background: #0B1B33; color: white; padding: 12px 24px; border-radius: 8px; z-index: 10000; font-weight: 600; }
+        .skip-link:focus { top: 10px; }
+        .reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    </style>
+    <style type="text/tailwindcss">
+        @layer base {
+            h1, h2, h3, h4 { @apply font-display tracking-tight; }
+            :focus-visible { @apply outline-none ring-2 ring-primary-500 ring-offset-2 ring-offset-white dark:ring-offset-gray-950; }
+        }
+        /* Buttons, inputs, cards, badges, toasts, modals, progress: assets/css/app.css (token-driven) */
+        @layer components {
+        /* Brand mark tile (logo) */
+        .brand-tile { @apply flex items-center justify-center bg-ink text-white rounded-[28%] dark:bg-white dark:text-ink; --brand-dot: #38BDF8; }
+        .dark .brand-tile { --brand-dot: #0369A1; }
+
+        /* Decoy mode styles */
+        .decoy-mode { @apply bg-decoy-bg min-h-screen; }
+        .decoy-mode .decoy-card { @apply bg-decoy-card rounded-lg shadow-sm border border-blue-100; }
+        .decoy-mode .decoy-text { @apply text-decoy-text; }
+        .decoy-mode .decoy-accent { @apply text-decoy-accent; }
+
+        /* High contrast mode */
+        .high-contrast { @apply contrast-125; }
+        .high-contrast .btn-primary { @apply border-2 border-current; }
+        .high-contrast .card { @apply border-2 border-current; }
+        .high-contrast .input { @apply border-2 border-current; }
+
+        /* Placeholder images */
+        .placeholder-img { @apply bg-gray-100 dark:bg-gray-800 animate-pulse; }
+        .placeholder-img::before { content: ''; display: block; padding-top: 100%; }
+
+        /* Tab bar */
+        .tab-bar { @apply fixed bottom-0 left-0 right-0 bg-white/95 dark:bg-gray-950/95 backdrop-blur border-t border-gray-200 dark:border-gray-800 z-30 pb-[env(safe-area-inset-bottom)]; }
+        .tab-item { @apply relative w-full flex flex-col items-center gap-1 px-2 pt-2.5 pb-2 text-xs font-semibold transition-colors duration-150 touch-manipulation; min-height: 56px; }
+        .tab-item svg { stroke-width: 1.75; }
+        .tab-item.active { @apply text-ink dark:text-white; }
+        .tab-item.active::before { content: ''; @apply absolute top-0 left-1/2 -translate-x-1/2 h-0.5 w-8 rounded-full bg-primary-600 dark:bg-primary-400; }
+        .tab-item:not(.active) { @apply text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100; }
+
+        /* Quick-exit button: calm and constant, never pulsing */
+        .escape-btn { @apply fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-4 z-40 h-12 pl-3.5 pr-4 gap-1.5 rounded-full bg-ink text-white text-sm font-semibold flex items-center justify-center shadow-lg touch-manipulation dark:bg-white dark:text-ink; }
+        .escape-btn:active { @apply scale-95; }
+
+        /* App header */
+        .app-header { @apply sticky top-0 z-20 bg-gray-50/85 dark:bg-gray-950/85 backdrop-blur-md border-b border-gray-200/70 dark:border-gray-800 pt-[env(safe-area-inset-top)]; }
+
+        /* Page container */
+        .page { @apply min-h-screen pt-6 pb-28 max-w-2xl mx-auto; }
+        .page-content { @apply px-4 pb-24; }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+    
+    <!-- Brand mark: open dial ring + accent dot ("in control"). Single source for every logo. -->
+    <svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false">
+        <symbol id="brand-mark" viewBox="0 0 24 24">
+            <path d="M12 4.5A7.5 7.5 0 1 0 18.495 8.25" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="15.75" cy="5.505" r="1.6" fill="var(--brand-dot, #38BDF8)"/>
+        </symbol>
+    </svg>
+
+    <!-- App Root -->
+    <div id="app" class="hidden">
+        <!-- Header -->
+        <header class="app-header" role="banner">
+            <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+                <!-- Logo Area -->
+                <div class="flex items-center gap-2.5 flex-shrink-0" aria-label="Ela no Controle">
+                    <div class="brand-tile w-9 h-9">
+                        <svg class="w-6 h-6" aria-hidden="true"><use href="#brand-mark"/></svg>
+                    </div>
+                    <span class="hidden sm:block font-display text-lg font-semibold text-gray-900 dark:text-white tracking-tight">Ela no Controle</span>
+                </div>
+                
+                <!-- Header Actions -->
+                <div class="flex items-center gap-2">
+                    <!-- Language Selector -->
+                    <button id="btn-lang" class="btn-ghost p-2 rounded-xl" aria-label="Idioma" aria-expanded="false" aria-haspopup="listbox">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
+                        </svg>
+                    </button>
+                    
+                    <!-- Theme Toggle -->
+                    <button id="btn-theme" class="btn-ghost p-2 rounded-xl" aria-label="Alternar tema" aria-pressed="false">
+                        <svg class="w-5 h-5 sun-icon hidden dark:!block" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                        </svg>
+                        <svg class="w-5 h-5 moon-icon block dark:!hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                        </svg>
+                    </button>
+                    
+                    <!-- Accessibility Menu -->
+                    <button id="btn-a11y" class="btn-ghost p-2 rounded-xl" aria-label="Acessibilidade" aria-expanded="false" aria-haspopup="menu">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Language Dropdown -->
+        <div id="lang-dropdown" class="hidden absolute right-4 top-full mt-2 w-40 bg-white dark:bg-gray-900 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 py-2 z-50" role="listbox" aria-label="Selecionar idioma">
+            <button data-lang="pt-BR" class="w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-800 flex items-center gap-2" role="option">
+                <span class="w-7 text-xs font-semibold text-gray-500 dark:text-gray-400">PT</span> Português
+            </button>
+            <button data-lang="en-US" class="w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-800 flex items-center gap-2" role="option">
+                <span class="w-7 text-xs font-semibold text-gray-500 dark:text-gray-400">EN</span> English
+            </button>
+            <button data-lang="es-ES" class="w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-800 flex items-center gap-2" role="option">
+                <span class="w-7 text-xs font-semibold text-gray-500 dark:text-gray-400">ES</span> Español
+            </button>
+        </div>
+        
+        <!-- Accessibility Menu -->
+        <div id="a11y-menu" class="hidden absolute right-4 top-full mt-2 w-56 bg-white dark:bg-gray-900 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 py-2 z-50" role="menu" aria-label="Opções de acessibilidade">
+            <div class="px-4 py-2 border-b border-gray-200 dark:border-gray-700">
+                <h3 class="text-sm font-semibold text-gray-900 dark:text-white">Acessibilidade</h3>
+            </div>
+            <button id="a11y-font-sm" class="w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-800 flex items-center gap-2" role="menuitem">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16"/></svg>
+                <span data-i18n="a11y.fontSmall">Fonte Pequena</span>
+            </button>
+            <button id="a11y-font-md" class="w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-800 flex items-center gap-2" role="menuitem">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16"/></svg>
+                <span data-i18n="a11y.fontMedium">Fonte Média</span>
+            </button>
+            <button id="a11y-font-lg" class="w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-800 flex items-center gap-2" role="menuitem">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16"/></svg>
+                <span data-i18n="a11y.fontLarge">Fonte Grande</span>
+            </button>
+            <button id="a11y-font-xl" class="w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-800 flex items-center gap-2" role="menuitem">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16"/></svg>
+                <span data-i18n="a11y.fontXLarge">Fonte Extra Grande</span>
+            </button>
+            <hr class="my-2 border-gray-200 dark:border-gray-700">
+            <label class="flex items-center gap-3 px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer" role="menuitemcheckbox" aria-checked="false">
+                <input type="checkbox" id="a11y-contrast" class="w-4 h-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500">
+                <span data-i18n="a11y.highContrast">Alto Contraste</span>
+            </label>
+            <label class="flex items-center gap-3 px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer" role="menuitemcheckbox" aria-checked="false">
+                <input type="checkbox" id="a11y-reduce-motion" class="w-4 h-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500">
+                <span data-i18n="a11y.reduceMotion">Reduzir Movimento</span>
+            </label>
+            <label class="flex items-center gap-3 px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer" role="menuitemcheckbox" aria-checked="false">
+                <input type="checkbox" id="a11y-screen-reader" class="w-4 h-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500">
+                <span data-i18n="a11y.screenReader">Leitor de Tela</span>
+            </label>
+            <hr class="my-2 border-gray-200 dark:border-gray-700">
+            <button id="btn-speak-page" class="w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-800 flex items-center gap-2 text-primary-600 dark:text-primary-400" role="menuitem">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1a1 1 0 011 1v3.586l1.707-1.707a1 1 0 011.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414L4.586 9H6a1 1 0 110 2H4.586l1.707 1.707a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0L6 5.414V9h1.586l-1.707-1.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0L5.414 11H4a1 1 0 010-2h1.586l1.707-1.707a1 1 0 011.414-1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0l3 3a1 1 0 010 1.414L6.414 5H8a1 1 0 010 2H6.414l-1.707 1.707a1 1 0 01-1.414-1.414l3-3a1 1 0 011.414 0l3 3a1 1 0 010 1.414z"/></svg>
+                <span data-i18n="a11y.speakPage">Ouvir Tela</span>
+            </button>
+            <button id="btn-stop-speech" class="hidden w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-800 flex items-center gap-2 text-red-600 dark:text-red-400" role="menuitem">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                <span data-i18n="a11y.stopSpeech">Parar Leitura</span>
+            </button>
+        </div>
+        
+        <!-- Main Content -->
+        <main id="main-content" role="main" class="page">
+            <!-- Pages will be rendered here -->
+        </main>
+        
+        <!-- Tab Bar Navigation -->
+        <nav class="tab-bar" role="navigation" aria-label="Navegação principal">
+            <div class="grid grid-cols-5 max-w-2xl mx-auto">
+                <button data-page="dashboard" class="tab-item active" role="tab" aria-selected="true" aria-controls="panel-dashboard">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                    <span data-i18n="nav.dashboard">Início</span>
+                </button>
+                <button data-page="financas" class="tab-item" role="tab" aria-selected="false" aria-controls="panel-financas">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span data-i18n="nav.financas">Finanças</span>
+                </button>
+                <button data-page="saude" class="tab-item" role="tab" aria-selected="false" aria-controls="panel-saude">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span data-i18n="nav.saude">Saúde</span>
+                </button>
+                <button data-page="rede" class="tab-item" role="tab" aria-selected="false" aria-controls="panel-rede">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                    <span data-i18n="nav.rede">Rede</span>
+                </button>
+                <button data-page="mais" class="tab-item" role="tab" aria-selected="false" aria-controls="panel-mais">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                    <span data-i18n="nav.mais">Mais</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Quick exit: outside the header, whose backdrop-filter would trap position:fixed -->
+        <a href="https://www.google.com" rel="noreferrer" class="escape-btn" id="escape-btn" aria-label="Sair rápido">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+            <span>Sair</span>
+        </a>
+        
+    </div>
+
+    <!-- Authentication Pages -->
+    <div id="auth-login" class="auth-page hidden min-h-screen flex items-center justify-center p-4 bg-gray-50 dark:bg-gray-950" role="main">
+        <div class="w-full max-w-md">
+            <div class="mb-10">
+                <div class="brand-tile w-14 h-14 mb-6">
+                    <svg class="w-9 h-9" aria-hidden="true"><use href="#brand-mark"/></svg>
+                </div>
+                <h1 class="text-3xl font-semibold text-gray-900 dark:text-white">Bem-vinda de volta</h1>
+                <p class="text-gray-500 dark:text-gray-400 mt-2">Entre para continuar.</p>
+            </div>
+
+            <form id="login-form" class="space-y-4" novalidate>
+                <div>
+                    <label for="login-email" class="label"><span data-i18n="auth.email">E-mail</span></label>
+                    <input type="email" id="login-email" name="email" class="input" autocomplete="email" required placeholder="seu@email.com">
+                </div>
+                <div>
+                    <label class="label flex items-center justify-between">
+                        <span data-i18n="auth.password">Senha</span>
+                        <button type="button" class="btn-ghost btn-sm !min-h-0 !p-1.5 -my-1.5 text-gray-500 dark:text-gray-400" data-toggle-password="login-password" aria-label="Mostrar/ocultar senha">
+                            <svg class="w-5 h-5 block" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                            <svg class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.06 9.06 0 0112 5.447m0 0l.59.59"/></svg>
+                        </button>
+                    </label>
+                    <input type="password" id="login-password" name="password" class="input" autocomplete="current-password" required placeholder="••••••••">
+                </div>
+                <div>
+                    <!-- Deliberately generic: an onlooker must not learn this is the coercion PIN -->
+                    <label for="login-pin-coacao" class="label">PIN <span class="font-normal text-gray-500 dark:text-gray-400">(opcional)</span></label>
+                    <input type="password" id="login-pin-coacao" name="pin_coacao" inputmode="numeric" maxlength="4" pattern="[0-9]*" class="input tracking-[0.5em]" autocomplete="off">
+                </div>
+                <button type="submit" class="btn-primary btn-block">
+                    <span class="btn-text" data-i18n="auth.login">Entrar</span>
+                    <svg class="btn-spinner hidden animate-spin w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                </button>
+            </form>
+
+            <div class="mt-6 text-center">
+                <p class="text-gray-500 dark:text-gray-400"><span data-i18n="auth.dontHaveAccount">Não tem conta?</span> <button type="button" class="text-primary-600 dark:text-primary-400 font-semibold underline-offset-4 hover:underline" data-switch-auth="register" data-i18n="auth.createAccount">Criar conta</button></p>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="auth-register" class="auth-page hidden min-h-screen flex items-center justify-center p-4 bg-gray-50 dark:bg-gray-950" role="main">
+        <div class="w-full max-w-md">
+            <div class="mb-10">
+                <div class="brand-tile w-14 h-14 mb-6">
+                    <svg class="w-9 h-9" aria-hidden="true"><use href="#brand-mark"/></svg>
+                </div>
+                <h1 class="text-3xl font-semibold text-gray-900 dark:text-white">Criar conta</h1>
+                <p class="text-gray-500 dark:text-gray-400 mt-2">Sua jornada de autonomia começa aqui.</p>
+            </div>
+
+            <form id="register-form" class="space-y-4" novalidate>
+                <div>
+                    <label for="reg-nome" class="label">Nome completo <span class="text-red-500">*</span></label>
+                    <input type="text" id="reg-nome" name="nome_completo" class="input" required autocomplete="name" placeholder="Maria da Silva">
+                </div>
+                <div>
+                    <label for="reg-nome-social" class="label">Nome social</label>
+                    <input type="text" id="reg-nome-social" name="nome_social" class="input" autocomplete="name" placeholder="Como gostaria de ser chamada">
+                </div>
+                <div>
+                    <label for="reg-email" class="label">E-mail <span class="text-red-500">*</span></label>
+                    <input type="email" id="reg-email" name="email" class="input" required autocomplete="email" placeholder="seu@email.com">
+                </div>
+                <div>
+                    <label for="reg-telefone" class="label">Telefone</label>
+                    <input type="tel" id="reg-telefone" name="telefone" class="input" autocomplete="tel" placeholder="(11) 99999-8888">
+                </div>
+                <div>
+                    <label for="reg-nascimento" class="label">Data de nascimento</label>
+                    <input type="date" id="reg-nascimento" name="data_nascimento" class="input">
+                </div>
+                <div>
+                    <label class="label flex items-center justify-between">
+                        <span>Senha <span class="text-red-500">*</span></span>
+                        <button type="button" class="btn-ghost btn-sm !min-h-0 !p-1.5 -my-1.5 text-gray-500 dark:text-gray-400" data-toggle-password="reg-password" aria-label="Mostrar/ocultar senha">
+                            <svg class="w-5 h-5 block" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                            <svg class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.06 9.06 0 0112 5.447m0 0l.59.59"/></svg>
+                        </button>
+                    </label>
+                    <input type="password" id="reg-password" name="senha" class="input" required autocomplete="new-password" minlength="8" placeholder="Mínimo 8 caracteres">
+                    <p class="helper-text">Mínimo 8 caracteres</p>
+                </div>
+                <div>
+                    <label class="label flex items-center justify-between">
+                        <span>Confirmar senha <span class="text-red-500">*</span></span>
+                        <button type="button" class="btn-ghost btn-sm !min-h-0 !p-1.5 -my-1.5 text-gray-500 dark:text-gray-400" data-toggle-password="reg-confirm-password" aria-label="Mostrar/ocultar senha">
+                            <svg class="w-5 h-5 block" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                            <svg class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.06 9.06 0 0112 5.447m0 0l.59.59"/></svg>
+                        </button>
+                    </label>
+                    <input type="password" id="reg-confirm-password" name="confirmar_senha" class="input" required autocomplete="new-password" placeholder="Confirme sua senha">
+                </div>
+                <div>
+                    <label for="reg-pin-coacao" class="label"><span data-i18n="auth.coercionPinLabel">PIN de Coação (Modo Manequim)</span> <span class="text-red-500">*</span></label>
+                    <input type="password" id="reg-pin-coacao" name="pin_coacao" inputmode="numeric" maxlength="4" pattern="[0-9]*" class="input text-center text-2xl tracking-widest" required placeholder="• • • •" autocomplete="off">
+                    <p class="helper-text" data-i18n="auth.coercionPinHelp">Escolha um PIN de 4 dígitos diferente da sua senha. Use se for forçada a abrir o app.</p>
+                </div>
+                <button type="submit" class="btn-primary btn-block">
+                    <span class="btn-text" data-i18n="auth.register">Cadastrar</span>
+                    <svg class="btn-spinner hidden animate-spin w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                </button>
+            </form>
+
+            <div class="mt-6 text-center">
+                <p class="text-gray-500 dark:text-gray-400"><span data-i18n="auth.alreadyHaveAccount">Já tem conta?</span> <button type="button" class="text-primary-600 dark:text-primary-400 font-semibold underline-offset-4 hover:underline" data-switch-auth="login" data-i18n="auth.login">Entrar</button></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="auth-coercion" class="auth-page hidden min-h-screen flex items-center justify-center p-4 bg-gray-50 dark:bg-gray-950" role="main">
+        <div class="w-full max-w-md">
+            <div class="text-center mb-8">
+                <div class="w-16 h-16 rounded-lg bg-yellow-100 dark:bg-yellow-900/30 flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8 text-yellow-600 dark:text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                </div>
+                <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Modo Manequim</h1>
+                <p class="text-gray-500 dark:text-gray-400 mt-1">Digite o PIN de coação para acessar o app camuflado</p>
+            </div>
+
+            <form id="coercion-form" class="space-y-4" novalidate>
+                <div>
+                    <label for="coercion-pin" class="label">PIN de Coação (4 dígitos)</label>
+                    <input type="password" id="coercion-pin" name="pin_coacao" inputmode="numeric" maxlength="4" pattern="[0-9]*" class="input text-center text-2xl tracking-widest" required placeholder="• • • •" autocomplete="off" autofocus>
+                </div>
+                <button type="submit" class="btn-primary btn-block">
+                    <span class="btn-text" data-i18n="common.confirm">Confirmar</span>
+                </button>
+            </form>
+
+            <div class="mt-6 text-center">
+                <button type="button" class="btn-secondary" data-switch-auth="login">Voltar ao login normal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Decoy App (Camouflage Mode) -->
+    <div id="decoy-app" class="decoy-app hidden min-h-screen bg-decoy-bg" role="main" aria-hidden="true">
+        <header class="decoy-header sticky top-0 z-20 bg-decoy-card border-b border-blue-100 safe-top">
+            <div class="max-w-screen-xl mx-auto px-4 py-3 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-decoy-accent/20 flex items-center justify-center" id="decoy-logo">
+                        <svg class="w-6 h-6 decoy-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" id="decoy-icon"/>
+                        </svg>
+                    </div>
+                    <h1 class="text-xl font-bold decoy-text" id="decoy-title">Clima</h1>
+                </div>
+                <button id="decoy-exit" class="btn-ghost p-2 rounded-xl decoy-text" aria-label="Sair de emergência" title="Sair rápido">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+        </header>
+        <main id="decoy-content" class="p-4 pb-20"></main>
+
+        <!-- PIN Modal for Decoy Exit -->
+        <div id="decoy-pin-modal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="decoy-pin-title">
+            <div class="bg-white dark:bg-gray-900 rounded-lg shadow-xl p-6 w-full max-w-sm">
+                <h2 id="decoy-pin-title" class="text-xl font-bold mb-2">Clima</h2>
+                <p class="text-gray-600 dark:text-gray-400 mb-4">Digite o PIN para acessar o app completo</p>
+                <form id="decoy-pin-form">
+                    <input type="password" name="pin" inputmode="numeric" maxlength="4" pattern="[0-9]*" class="input text-center text-2xl tracking-widest mb-4" placeholder="• • • •" autocomplete="off" required autofocus>
+                    <div class="flex gap-2">
+                        <button type="button" class="btn-secondary btn-block" id="decoy-pin-cancel" data-i18n="common.cancel">Cancelar</button>
+                        <button type="submit" class="btn-primary btn-block" data-i18n="common.confirm">Confirmar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals Container -->
+    <div id="modals-container" aria-live="polite"></div>
+    
+    <!-- Toasts Container -->
+    <div id="toasts-container" aria-live="assertive" aria-atomic="true" class="fixed bottom-[calc(8.5rem+env(safe-area-inset-bottom))] inset-x-4 sm:inset-x-auto sm:right-4 sm:max-w-sm z-50 flex flex-col gap-2"></div>
+    
+    <!-- Live Region for Screen Reader Announcements -->
+    <div id="live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    
+    <!-- Scripts -->
+    <script src="assets/js/i18n.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/modules/dashboard.js"></script>
+    <script src="assets/js/modules/financas.js"></script>
+    <script src="assets/js/modules/metas.js"></script>
+    <script src="assets/js/modules/saude.js"></script>
+    <script src="assets/js/modules/rede.js"></script>
+    <script src="assets/js/modules/mural.js"></script>
+    <script src="assets/js/modules/logistica.js"></script>
+    <script src="assets/js/modules/cofre.js"></script>
+    <script src="assets/js/modules/preferencias.js"></script>
+    <script src="assets/js/modules/funil.js"></script>
+    <script src="assets/js/security.js"></script>
+    
+    <!-- Initialize App -->
+    <script>
+        // Initialize on DOM ready
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize i18n first
+            window.I18n.init();
+            
+            // Initialize security features
+            window.Security.init();
+            
+            // Initialize auth
+            window.Auth.init();
+            
+            // Initialize app router
+            window.App.init();
+        });
+    </script>
+</body>
+</html>
